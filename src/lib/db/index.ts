@@ -69,7 +69,10 @@ export function getDb() {
   const { drizzle } = require("drizzle-orm/pglite");
 
   const isVercel = Boolean(process.env.VERCEL);
-  const dataDir = isVercel
+  const customPgliteDir = process.env.PGLITE_DATA_DIR?.trim();
+  const dataDir = customPgliteDir
+    ? path.resolve(customPgliteDir)
+    : isVercel
     ? path.resolve("/tmp", "pglite")
     : path.resolve(process.cwd(), "data", "pglite");
 

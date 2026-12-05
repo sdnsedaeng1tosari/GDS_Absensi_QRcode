@@ -13,6 +13,8 @@
 
 # Production
 /build
+/desktop-build
+/dist
 
 # Local Embedded Database (PGlite / SQLite)
 data/*
@@ -52,3 +54,5 @@ Thumbs.db
 .idea/
 *.swp
 *.swo
+
+.vercel
